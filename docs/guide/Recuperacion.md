@@ -1,0 +1,3 @@
+# Recuperación y seguridad
+
+Ejecuta `./restaurar.command` y selecciona el mismo identificador ADB utilizado al instalar. Lee el HOME original guardado y verifica la resolución antes de abrirlo. Si la IP cambia, recupera manualmente el registro correspondiente; no mezcles respaldos entre equipos. No desinstala PerseOS. Conserva `~/.perseos-tv-home/signing.jks` en una copia cifrada privada; las versiones locales antiguas utilizan una contraseña conocida, por lo que proteger el archivo es esencial. No publiques APK privados, propiedades, claves ni configuraciones. Volver a un APK con versionCode inferior puede requerir desinstalación y perder preferencias; primero vuelve al HOME original.

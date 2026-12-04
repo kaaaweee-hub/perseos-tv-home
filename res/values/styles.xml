@@ -1,0 +1,1 @@
+<resources><style name="Startup" parent="android:style/Theme.Material.NoActionBar.Fullscreen"><item name="android:windowBackground">@drawable/startup</item><item name="android:windowActionModeOverlay">true</item><item name="android:colorAccent">#64D8FF</item></style></resources>

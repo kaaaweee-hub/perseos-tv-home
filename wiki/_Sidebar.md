@@ -1,0 +1,7 @@
+- [Inicio](Home)
+- [Instalación](Instalacion)
+- [Uso](Uso)
+- [Compatibilidad](Compatibilidad)
+- [Recuperación](Recuperacion)
+- [Arquitectura](Arquitectura)
+- [Pruebas](Pruebas)

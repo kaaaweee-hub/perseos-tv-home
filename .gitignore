@@ -1,0 +1,9 @@
+*.jks
+*.keystore
+*.p12
+*.apk
+*.log
+.env*
+.DS_Store
+build/
+.local/
