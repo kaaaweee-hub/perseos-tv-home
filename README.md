@@ -61,3 +61,9 @@ El instalador utiliza Homebrew, JDK 17 y Android SDK. En dispositivos con empare
 
 Proyecto independiente. Clima: [Open-Meteo](https://open-meteo.com/). La licencia pública y los derechos de redistribución de recursos de terceros están pendientes de revisión. No se concede todavía una licencia de código abierto. Nunca publiques claves de firma, respaldos ni datos de dispositivos.
 
+
+## PerseOS Setup 2.0 (experimental)
+
+[Asistente modular de instalación](setup/README.md) · [Catálogo de componentes](setup/catalog.json).
+
+Desde un checkout actualizado, con Python 3 y ADB instalados, ejecuta `python3 setup/setup.py`. El asistente local comprueba conectividad, permite elegir periféricos y módulos y registra el progreso. La instalación automática se limita a APK verificables; las demás aplicaciones se derivan a sus tiendas oficiales. No sustituye ni actualiza el launcher existente. Pendiente de pruebas físicas.
