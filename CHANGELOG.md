@@ -1,3 +1,11 @@
+# 1.4.1-rc1 · Colección de mundos
+
+- Conserva los tres fondos originales y su selección previa.
+- Selector de fondos locales con previsualización, aplicación y eliminación.
+- Catálogo HTTPS de GitHub y descarga bajo demanda con SHA-256 y límite de tamaño. Requiere repositorio público y catálogo publicado; para el repositorio privado, importar mediante ADB a Android/data/org.perseos.tv/files/wallpapers.
+- Decodificación fuera del hilo de interfaz, con muestreo de imágenes grandes.
+- Candidata sin compilación ni pruebas físicas confirmadas.
+
 # Cambios
 
 ## 1.4.0-rc1 — candidato
