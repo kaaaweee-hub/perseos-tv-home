@@ -33,3 +33,7 @@ No distribuir ROMs, BIOS ni claves. No se ha validado Google Play ni compatibili
 ## Evidencia
 
 [Validación Alpha en TCL, 4 de diciembre de 2026](validacion/TCL-2026-12-04.md). Beta pendiente de pruebas. CI corregida, resultado pendiente de confirmar.
+
+## Beta 2 · Seguridad y autonomía
+
+Candidata versionCode 11. UpdateCenter consulta releases públicas estables, exige un único PerseOS-TV.apk con digest SHA-256 de GitHub, limita descarga a 8 MiB y verifica paquete, SDK, versión posterior y certificados reportados por Android. Descarta el archivo tras comprobarlo; no instala todavía. Recovery abre alternativas HOME sin cambiar el predeterminado; ajustes sujetos al firmware. Connect enumera fuentes y ejes de entrada, identificación externa cuando Android la expone. Pruebas físicas pendientes. Beta1: 7/14 pruebas manuales aprobadas, PSS 20339 KiB, 7 fondos externos, HOME PerseOS y registro crash vacío; no equivale a validación prolongada. No cambiar visibilidad ni publicar claves.
