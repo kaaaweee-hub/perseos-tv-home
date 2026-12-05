@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/perseo.png" width="100" alt="Perseo, el pug que da vida al proyecto">
+<img src="docs/media/perseo-nuevo.png" width="100" alt="Perseo, el pug que da vida al proyecto">
 
 # PerseOS TV
 
@@ -14,7 +14,7 @@ Un launcher independiente para Android TV, creado en Chile e inspirado en la era
 
 </div>
 
-![Arte de fondo de PerseOS TV](docs/media/hero.jpg)
+![Arte de fondo de PerseOS TV](docs/media/araucania-banner.jpg)
 
 ## Configura tu PerseOS
 
