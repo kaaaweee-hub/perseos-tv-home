@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "modules": [
+    {
+      "id": "retroarch",
+      "name": "RetroArch",
+      "package": "com.retroarch",
+      "repo": "libretro/RetroArch",
+      "mode": "store"
+    },
+    {
+      "id": "ppsspp",
+      "name": "PPSSPP",
+      "package": "org.ppsspp.ppsspp",
+      "repo": "hrydgard/ppsspp",
+      "mode": "store"
+    },
+    {
+      "id": "moonlight",
+      "name": "Moonlight",
+      "package": "com.limelight",
+      "repo": "moonlight-stream/moonlight-android",
+      "mode": "github",
+      "assetPattern": "^Moonlight.*\\.apk$"
+    },
+    {
+      "id": "steamlink",
+      "name": "Steam Link",
+      "package": "com.valvesoftware.steamlink",
+      "mode": "store"
+    },
+    {
+      "id": "lemuroid",
+      "name": "Lemuroid",
+      "package": "com.swordfish.lemuroid",
+      "repo": "Swordfish90/Lemuroid",
+      "mode": "store"
+    },
+    {
+      "id": "duckstation",
+      "name": "DuckStation",
+      "package": "com.github.stenzek.duckstation",
+      "mode": "store"
+    }
+  ]
+}
