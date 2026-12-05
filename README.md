@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/perseo-nuevo.png" width="112" alt="Perseo, mascota oficial">
+<img src="docs/media/perseos-tv-icon.png" width="112" alt="Perseo, mascota oficial">
 
 # PerseOS TV
 
@@ -10,7 +10,7 @@ Launcher independiente para Android TV. Una pantalla de inicio liviana, personal
 
 <img src="https://img.shields.io/badge/Hecho_en-Chile-D52B1E?style=flat-square" alt="Hecho en Chile">
 <img src="https://img.shields.io/badge/Android_TV-API_26%2B-3DDC84?style=flat-square" alt="Android TV API 26+ objetivo">
-<img src="https://img.shields.io/badge/Home-1.4.1--rc1-7C5CFC?style=flat-square" alt="Home candidata">
+<img src="https://img.shields.io/badge/Home-1.5.0--beta3-00AFC4?style=flat-square" alt="Home candidata">
 <img src="https://img.shields.io/badge/Setup-2.0_experimental-DB952D?style=flat-square" alt="Setup experimental">
 
 [**Comenzar**](#comenzar) · [Configurador](#perseos-setup) · [Fondos](#colección-de-mundos) · [Compatibilidad](#compatibilidad) · [Documentación](wiki/Home.md)

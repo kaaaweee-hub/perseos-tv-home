@@ -1,7 +1,7 @@
 name: Compilar PerseOS TV
 on:
   push:
-    branches: [main, feat/apk-autonomo, feat/beta2-seguridad]
+    branches: [main, feat/apk-autonomo, feat/beta2-seguridad, feat/beta3-identidad]
   pull_request:
   workflow_dispatch:
 permissions:

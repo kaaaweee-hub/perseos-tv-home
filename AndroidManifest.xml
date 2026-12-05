@@ -1,8 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.perseos.tv" android:versionCode="11" android:versionName="1.5.0-beta2">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.perseos.tv" android:versionCode="12" android:versionName="1.5.0-beta3">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/>
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-<application android:label="PerseOS TV" android:icon="@drawable/perseo" android:theme="@style/Startup" android:allowBackup="false">
+<application android:label="PerseOS TV" android:icon="@drawable/app_icon" android:banner="@drawable/tv_banner" android:theme="@style/Startup" android:allowBackup="false">
 <activity android:name=".Home" android:exported="true" android:screenOrientation="landscape" android:launchMode="singleTask">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter>
