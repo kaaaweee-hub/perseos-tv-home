@@ -16,6 +16,14 @@ Un launcher independiente para Android TV, creado en Chile e inspirado en la era
 
 ![Arte de fondo de PerseOS TV](docs/media/hero.jpg)
 
+## Configura tu PerseOS
+
+**Nuevo: PerseOS Setup 2.0 experimental.** Elige multimedia, consola retro o gaming; selecciona mandos Xbox, PlayStation, Nintendo, teclado y mouse USB/Bluetooth y aplicaciones opcionales.
+
+[Configurador web](https://kaaaweee-hub.github.io/perseos-tv-home/#setup) (requiere Pages habilitado) · [Asistente local y requisitos](setup/README.md) · [Código del sitio](docs/index.html)
+
+Primero se comprueba conectividad. El asistente local realiza las descargas verificables sin instalar servicios residentes. La selección web es una referencia JSON, no una instalación directa. Moonlight tiene una ruta automática experimental; otras aplicaciones requieren tienda oficial.
+
 ## Tu televisor, sin ruido
 
 Siete favoritos, una biblioteca de aplicaciones y un reloj con clima local. Una interfaz pensada para el mando, sin recomendaciones promocionales del propio launcher.
