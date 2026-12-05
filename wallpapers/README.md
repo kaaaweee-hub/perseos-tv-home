@@ -1,23 +1,19 @@
-# PerseOS Retro Collection
+# Colección Retro PerseOS
 
-**16-bit Worlds · TV & Mobile**
+Hecho en Chile · Fondos originales de Perseo.
 
-Original pixel-art adventures featuring Perseo, the senior pug mascot. This is the planned catalog; the image files are not yet published here.
+## TV (horizontal)
 
-| World | Palette | Format planned |
-|---|---|---|
-| Space Adventure | Violet, indigo | TV |
-| Celestial Dragon | Teal, gold | TV |
-| Cyberpunk City | Magenta, cyan | TV |
-| Retro Iquique | Coral, ocean blue | TV |
-| Perseo's Home | Amber, plum | TV |
-| Sakura | Pink, violet | Mobile |
-| Emerald Forest | Green, blue | Mobile |
-| Golden Kingdom | Gold, terracotta | Mobile |
-| Frozen World | Ice blue, aurora | Mobile |
-| Crimson Realm | Red, orange | Mobile |
-| Atlantis | Turquoise, coral | Mobile |
+Aventura espacial, Dragón celestial, Viaje estelar, Iquique retro, Guardián del mar, Ciudad neón y Hogar de Perseo.
 
-TV art should reserve the lower quarter for the dock and upper right for the clock. Mobile art uses a portrait composition. No third-party franchise artwork is planned for public distribution without rights review.
+## Móvil (vertical)
 
-Distribution terms pending. No license granted by this catalog.
+Sakura, Bosque esmeralda, Reino dorado, Atlantis, Reino carmesí y Mundo helado.
+
+La colección se publica en `wallpapers/tv/` y `wallpapers/movil/` mediante el paquete local de imágenes. Hasta que se ejecute dicho publicador, las imágenes y catálogos no están disponibles en GitHub. El banner de la Araucanía pertenece al sitio web, no a este paquete de fondos sin texto.
+
+## Uso en TV
+
+PerseOS 1.4.1-rc1 permite importar JPG horizontales a su directorio específico `Android/data/org.perseos.tv/files/wallpapers/` mediante ADB. Conserva los tres fondos integrados. El catálogo remoto usa `wallpapers/tv/catalog.json` con identificadores ASCII y SHA-256; requiere acceso público a los archivos. No guardar credenciales de GitHub en el televisor. Los JPG se descargan solo al solicitarlos. Menú PerseOS > Fondos de pantalla > Explorar catálogo en línea, o seleccionar un fondo local. La vista previa se realiza después de descargar, antes de aplicar.
+
+Candidata pendiente de compilación y validación física. Distribución pública y licencias de recursos pendientes de revisión.
