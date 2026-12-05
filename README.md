@@ -19,7 +19,7 @@ Launcher independiente para Android TV. Una pantalla de inicio liviana, personal
 
 </div>
 
-> **Estado actual:** 1.5.0-beta3 instalada en TCL BeyondTV (Android 9), con 10/10 pruebas manuales aprobadas. APK local firmado de aproximadamente 1,1 MiB; PSS puntual de 35,82 MiB. Distribución pública pendiente. Esta es una candidata de pruebas privadas, no una publicación estable.
+> **Estado actual:** 1.5.0-beta3 instalada en TCL BeyondTV (Android 9), con 10/10 pruebas manuales aprobadas. APK local firmado de aproximadamente 1,1 MiB; PSS promedio en reposo de 19,37 MiB. Distribución pública pendiente. Esta es una candidata de pruebas privadas, no una publicación estable.
 
 ## Identidad visual
 
@@ -35,9 +35,10 @@ El icono oficial combina a Perseo, pixel art y un televisor retro. La ilustraci�
 |---|---:|---:|
 | Alpha 1 | 21,13 MiB | 981 KiB |
 | Beta 1 | 19,86 MiB | — |
-| Beta 3 | 35,82 MiB | ~1,1 MiB |
+| Beta 3 · medición puntual | 35,82 MiB | ~1,1 MiB |
+| Beta 3 · benchmark en reposo | 19,37 MiB promedio | ~1,1 MiB |
 
-Beta 3: 10/10 pruebas manuales, HOME activo, registro de crashes consultado vacío. Las mediciones no son un benchmark controlado; el incremento de heap nativo requiere investigación. [Informe Beta 3](docs/validacion/TCL-beta3-2026-12-05.md).
+Beta 3: 10/10 pruebas manuales, HOME activo, registro de crashes consultado vacío. Benchmark en reposo: cuatro muestras entre 18,58 y 19,68 MiB en 110 segundos. La medición alta anterior no se reprodujo; falta evaluar memoria bajo interacción y uso prolongado. [Informe Beta 3](docs/validacion/TCL-beta3-2026-12-05.md).
 
 ## Una pantalla de inicio, no una plataforma pesada
 
@@ -230,7 +231,7 @@ No se han realizado benchmarks comparativos ni certificaciones de rendimiento. C
 - [x] Publicación de los trece fondos adicionales
 - [x] APK autónomo y compilación CI (Beta 2)
 - [x] Identidad oficial y validación funcional Beta 3
-- [ ] Investigar incremento del heap nativo y repetir mediciones controladas
+- [ ] Validar memoria bajo interacción y uso prolongado
 - [ ] Validación de descargas, almacenamiento y recuperación
 - [ ] Pruebas con mandos, teclado y mouse
 - [ ] Importación automática del JSON de la landing
