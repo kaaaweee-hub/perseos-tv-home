@@ -6,7 +6,7 @@ import android.net.Uri;
 import android.os.*;
 import java.io.*;
 import java.net.*;
-import java.security.*;
+import java.security.MessageDigest;
 import java.util.*;
 import org.json.*;
 
@@ -51,7 +51,7 @@ final class UpdateCenter {
   PackageManager pm=home.getPackageManager();PackageInfo installed=pm.getPackageInfo(home.getPackageName(),PackageManager.GET_SIGNATURES);PackageInfo candidate=pm.getPackageArchiveInfo(tmp.getPath(),PackageManager.GET_SIGNATURES);
   if(candidate==null||!home.getPackageName().equals(candidate.packageName)||candidate.applicationInfo==null||candidate.applicationInfo.minSdkVersion>Build.VERSION.SDK_INT)throw new IOException("Paquete o SDK incompatible");
   if(candidate.versionCode<=installed.versionCode)throw new IOException("No es una versión posterior");
-  if(installed.signatures==null||candidate.signatures==null||installed.signatures.length==0||!new HashSet<Signature>(Arrays.asList(installed.signatures)).equals(new HashSet<Signature>(Arrays.asList(candidate.signatures))))throw new IOException("Firma diferente");
+  if(installed.signatures==null||candidate.signatures==null||installed.signatures.length==0||!new HashSet<android.content.pm.Signature>(Arrays.asList(installed.signatures)).equals(new HashSet<android.content.pm.Signature>(Arrays.asList(candidate.signatures))))throw new IOException("Firma diferente");
   // Deliberately no installation: Android's installer and content-provider flow remain a separate acceptance gate.
   message("APK verificado: "+candidate.versionName+" · código "+candidate.versionCode+". Coinciden SHA-256, paquete y certificados reportados por Android. La instalación autónoma aún no está habilitada; usa el método local autorizado.");
  }catch(Exception e){message("Actualización rechazada: "+e.getMessage());}finally{if(tmp!=null)tmp.delete();}}).start();}
