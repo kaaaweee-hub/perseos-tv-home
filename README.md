@@ -10,7 +10,7 @@ Un launcher independiente para Android TV, creado en Chile e inspirado en la era
 
 [Documentación](wiki/Home.md) · [Instalación](wiki/Instalacion.md) · [Compatibilidad](wiki/Compatibilidad.md) · [Cambios](CHANGELOG.md)
 
-`Android TV` · `Java nativo` · `API 26+` · `1.4.0-rc1`
+`Android TV` · `Java nativo` · `API 26+` · `1.4.1-rc1`
 
 </div>
 
@@ -41,7 +41,8 @@ Siete favoritos, una biblioteca de aplicaciones y un reloj con clima local. Una 
 | Versión | Estado |
 |---|---|
 | [1.3.0](releases/PerseOS-TV-Home-v1.3.0.zip) | Fuente archivada; probada en TCL BeyondTV, Android 9 |
-| 1.4.0-rc1 | Candidata universal; compilación y pruebas físicas pendientes |
+| 1.4.0-rc1 | Candidata universal anterior |
+| 1.4.1-rc1 | Candidata con selector ampliable de fondos; pruebas pendientes |
 
 Android TV API 26+ es el objetivo, no una certificación de compatibilidad. Google TV, Xiaomi, Caixun y Sony requieren pruebas. VIDAA, Tizen, webOS y Roku no son compatibles.
 
@@ -75,3 +76,7 @@ Proyecto independiente. Clima: [Open-Meteo](https://open-meteo.com/). La licenci
 [Asistente modular de instalación](setup/README.md) · [Catálogo de componentes](setup/catalog.json).
 
 Desde un checkout actualizado, con Python 3 y ADB instalados, ejecuta `python3 setup/setup.py`. El asistente local comprueba conectividad, permite elegir periféricos y módulos y registra el progreso. La instalación automática se limita a APK verificables; las demás aplicaciones se derivan a sus tiendas oficiales. No sustituye ni actualiza el launcher existente. Pendiente de pruebas físicas.
+
+## Colección de mundos · 1.4.1-rc1
+
+[Catálogo y guía de fondos](wallpapers/README.md). El launcher conserva sus tres fondos integrados y admite fondos locales, vista previa, eliminación y descarga HTTPS verificada desde el catálogo público cuando esté disponible. Para un repositorio privado se utiliza sincronización ADB desde el computador autorizado. Las imágenes adicionales se publican mediante el paquete local y no se incluyen en el APK. Pendiente de compilación y prueba física.
