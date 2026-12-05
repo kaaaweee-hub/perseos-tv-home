@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/media/perseo.png" width="100" alt="Perseo, the pug mascot">
+<img src="docs/media/perseo.png" width="100" alt="Perseo, el pug que da vida al proyecto">
 
 # PerseOS TV
 
-**Minimal by design. Retro by heart.**
+**Minimalista por diseño. Retro de corazón.**
 
-Un launcher independiente para Android TV, inspirado en la era de los 16 bits.
+Un launcher independiente para Android TV, creado en Chile e inspirado en la era de los 16 bits.
 
 [Documentación](wiki/Home.md) · [Instalación](wiki/Instalacion.md) · [Compatibilidad](wiki/Compatibilidad.md) · [Cambios](CHANGELOG.md)
 
@@ -55,11 +55,7 @@ El instalador utiliza Homebrew, JDK 17 y Android SDK. En dispositivos con empare
 | [Sitio estático](docs/index.html) | Landing del proyecto (Pages pendiente) |
 | [Wiki](wiki/Home.md) | Uso, arquitectura y pruebas |
 | [Recuperación](wiki/Recuperacion.md) | Regreso al HOME anterior |
-| [Retro Collection](wallpapers/README.md) | Catálogo previsto de mundos 16-bit |
-
-## English
-
-PerseOS TV is an independent native Android TV launcher with seven favorites, a compact weather widget, interchangeable wallpapers and remote-friendly navigation. Version 1.3.0 was tested on TCL BeyondTV; 1.4.0-rc1 is an unvalidated universal candidate. See the installation and recovery guides before updating. No firmware modification or generic debloat is performed.
+| [Colección Retro](wallpapers/README.md) | Catálogo previsto de mundos 16-bit |
 
 ## Créditos y distribución
 
