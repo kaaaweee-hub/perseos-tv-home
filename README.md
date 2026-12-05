@@ -251,3 +251,7 @@ La licencia pública del código y las condiciones de distribución de gráficos
 Minimalista por diseño. Retro de corazón.
 
 </div>
+
+## Desarrollo autónomo · 1.5.0-alpha1
+
+Rama experimental separada de main. Asistente nativo, diagnóstico de entrada y consulta de releases. La compilación CI genera un APK sin firma. Consulta [la guía de distribución APK y pruebas](docs/APK.md). No es una versión estable ni un instalador automático de terceros.
