@@ -1,82 +1,256 @@
 <div align="center">
 
-<img src="docs/media/perseo-nuevo.png" width="100" alt="Perseo, el pug que da vida al proyecto">
+<img src="docs/media/perseo-nuevo.png" width="112" alt="Perseo, mascota oficial">
 
 # PerseOS TV
 
 **Minimalista por diseño. Retro de corazón.**
 
-Un launcher independiente para Android TV, creado en Chile e inspirado en la era de los 16 bits.
+Launcher independiente para Android TV. Una pantalla de inicio liviana, personalizable y con identidad chilena.
 
-[Documentación](wiki/Home.md) · [Instalación](wiki/Instalacion.md) · [Compatibilidad](wiki/Compatibilidad.md) · [Cambios](CHANGELOG.md)
+<img src="https://img.shields.io/badge/Hecho_en-Chile-D52B1E?style=flat-square" alt="Hecho en Chile">
+<img src="https://img.shields.io/badge/Android_TV-API_26%2B-3DDC84?style=flat-square" alt="Android TV API 26+ objetivo">
+<img src="https://img.shields.io/badge/Home-1.4.1--rc1-7C5CFC?style=flat-square" alt="Home candidata">
+<img src="https://img.shields.io/badge/Setup-2.0_experimental-DB952D?style=flat-square" alt="Setup experimental">
 
-`Android TV` · `Java nativo` · `API 26+` · `1.4.1-rc1`
+[**Comenzar**](#comenzar) · [Configurador](#perseos-setup) · [Fondos](#colección-de-mundos) · [Compatibilidad](#compatibilidad) · [Documentación](wiki/Home.md)
+
+<img src="docs/media/araucania-banner.jpg" width="100%" alt="Ilustración conceptual de PerseOS TV en la Araucanía, no captura de la aplicación">
 
 </div>
 
-![Arte de fondo de PerseOS TV](docs/media/araucania-banner.jpg)
+> **Estado del proyecto:** 1.3.0 es la referencia aceptada en TCL BeyondTV. 1.4.0-rc1 está instalada en una TCL según la comprobación ADB del usuario. 1.4.1-rc1 y Setup 2.0 todavía requieren validación física. El arte de portada es conceptual; la licencia de distribución pública sigue pendiente.
 
-## Configura tu PerseOS
+## Una pantalla de inicio, no una plataforma pesada
 
-**Nuevo: PerseOS Setup 2.0 experimental.** Elige multimedia, consola retro o gaming; selecciona mandos Xbox, PlayStation, Nintendo, teclado y mouse USB/Bluetooth y aplicaciones opcionales.
+PerseOS nació para simplificar la experiencia de televisores Android con recursos limitados. Mantiene el launcher separado de los emuladores y herramientas opcionales, sin modificar el firmware ni eliminar aplicaciones del fabricante.
 
-[Configurador web](https://kaaaweee-hub.github.io/perseos-tv-home/#setup) (requiere Pages habilitado) · [Asistente local y requisitos](setup/README.md) · [Código del sitio](docs/index.html)
+<table>
+<tr><td width="33%"><b>01 · Multimedia</b><br>Siete favoritos, biblioteca de aplicaciones, reloj y clima local.</td><td width="33%"><b>02 · Personalización</b><br>Fondos retro y una mascota propia, Perseo.</td><td width="33%"><b>03 · Modularidad</b><br>El usuario decide qué aplicaciones adicionales necesita.</td></tr>
+<tr><td><b>04 · Control</b><br>Navegación D-Pad y diagnóstico experimental de periféricos.</td><td><b>05 · Recuperación</b><br>Regreso al HOME anterior registrado, según soporte del firmware.</td><td><b>06 · Identidad</b><br>Diseño en español, inspirado en Chile y los videojuegos de 16 bits.</td></tr>
+</table>
 
-Primero se comprueba conectividad. El asistente local realiza las descargas verificables sin instalar servicios residentes. La selección web es una referencia JSON, no una instalación directa. Moonlight tiene una ruta automática experimental; otras aplicaciones requieren tienda oficial.
+## Arquitectura del ecosistema
 
-## Tu televisor, sin ruido
+```mermaid
+flowchart LR
+    U["Usuario"] --> W["Landing / configurador"]
+    W -->|"Selección de referencia JSON"| P["Computador autorizado"]
+    P --> S["Setup 2.0 experimental"]
+    P --> B["Instalador Home · macOS"]
+    S -->|"ADB · módulos compatibles"| T["Android TV"]
+    B -->|"Compilar, firmar e instalar"| H["PerseOS Home"]
+    T --- H
+    H --> F["Fondos locales"]
+    H --> A["Aplicaciones instaladas"]
+    H --> M["Open-Meteo"]
+    G["GitHub · catálogo público cuando exista"] -.-> F
+    P -->|"ADB · sincronización"| F
+    classDef core fill:#263b69,stroke:#75a8ff,color:#fff
+    classDef experimental fill:#49366b,stroke:#b19aff,color:#fff
+    class H,T core
+    class S,W experimental
+```
 
-Siete favoritos, una biblioteca de aplicaciones y un reloj con clima local. Una interfaz pensada para el mando, sin recomendaciones promocionales del propio launcher.
-
-| Experiencia | Diseño |
-|---|---|
-| Inicio | Dock compacto de siete favoritos |
-| Navegación | D-Pad, menú lateral y biblioteca |
-| Personalización | Fondos intercambiables y mascota Perseo |
-| Clima | Siete ciudades chilenas, sin GPS, mediante Open-Meteo |
-| Recuperación | Restauración del HOME anterior registrado |
-
-## Elige tu versión
-
-| Versión | Estado |
-|---|---|
-| [1.3.0](releases/PerseOS-TV-Home-v1.3.0.zip) | Fuente archivada; probada en TCL BeyondTV, Android 9 |
-| 1.4.0-rc1 | Candidata universal anterior |
-| 1.4.1-rc1 | Candidata con selector ampliable de fondos; pruebas pendientes |
-
-Android TV API 26+ es el objetivo, no una certificación de compatibilidad. Google TV, Xiaomi, Caixun y Sony requieren pruebas. VIDAA, Tizen, webOS y Roku no son compatibles.
+| Módulo | Responsabilidad | Madurez |
+|---|---|---|
+| **Home** | Launcher Java nativo, favoritos, clima y navegación | Referencia estable 1.3.0; candidata 1.4.1 |
+| **Setup** | Selección de módulos, conectividad y ejecución local | Experimental |
+| **Colección Retro** | Fondos locales, catálogo y descarga bajo demanda | Selector implementado; publicación y pruebas pendientes |
+| **Arcade** | Biblioteca propia de juegos y consolas | Planificado, no implementado |
+| **Diagnóstico de entrada** | Inventario básico de dispositivos reconocidos por Android | Experimental; no instala drivers |
 
 ## Comenzar
 
-En macOS, activa y autoriza ADB en la TV, conecta ambos equipos a una red de confianza y consulta la [guía de instalación](wiki/Instalacion.md). Desde la raíz del proyecto:
+### A. Quiero instalar o actualizar Home
+
+Requisitos: Mac con Homebrew, acceso ADB autorizado, JDK 17 y Android SDK. El instalador puede solicitar dependencias y aceptación de licencias. Android TV API 26+ es el objetivo, no una garantía de compatibilidad.
 
 ```bash
-chmod +x instalar.command restaurar.command
-./instalar.command
+gh repo clone kaaaweee-hub/perseos-tv-home
+cd perseos-tv-home
+bash instalar.command
 ```
 
-El instalador utiliza Homebrew, JDK 17 y Android SDK. En dispositivos con emparejamiento inalámbrico, configura primero `adb pair` y `adb connect`. Una actualización sobre PerseOS existente reemplaza el APK incluso si no se cambia HOME. Conserva la firma local y registra el launcher anterior. No modifica firmware ni aplica debloat.
+Si ya tienes el repositorio, ejecuta `git pull --ff-only` desde su raíz. Conecta la TV a su red habitual, autoriza ADB y selecciona el dispositivo correcto. El emparejamiento inalámbrico puede requerir `adb pair` previamente.
 
-## Explorar
+```mermaid
+flowchart TD
+    A["TV y computador en red de confianza"] --> B["Autorizar ADB"]
+    B --> C{"API y tipo TV compatibles?"}
+    C -->|No| X["Detener instalación"]
+    C -->|Sí| D["Registrar HOME anterior y datos de diagnóstico"]
+    D --> E["Compilar APK y usar firma local"]
+    E --> F{"Android acepta instalación?"}
+    F -->|No| X
+    F -->|Sí| G["Probar PerseOS en pantalla"]
+    G --> H{"Cambiar HOME predeterminado?"}
+    H -->|No| I["Conservar configuración de HOME"]
+    H -->|Sí| J["Solicitar cambio y verificar resultado"]
+```
 
-| Recurso | Contenido |
+**Actualización:** una instalación sobre PerseOS existente sustituye su APK antes de preguntar por HOME. No es una prueba aislada. Conserva la misma clave de firma; no desinstales para resolver una incompatibilidad de firma sin revisar primero tus datos y respaldos.
+
+[Guía de instalación](wiki/Instalacion.md) · [Recuperación](wiki/Recuperacion.md)
+
+### B. Quiero agregar aplicaciones opcionales
+
+## PerseOS Setup
+
+Asistente local para macOS, Windows y Linux con Python 3.10+ y ADB previamente instalado. No reemplaza ni actualiza Home.
+
+```bash
+python3 setup/setup.py
+```
+
+En Windows: `py -3 setup/setup.py`. Mantén abierto el proceso local mientras se ejecutan las tareas.
+
+```mermaid
+flowchart TD
+    A["Comprobar Internet del computador y ADB"] --> B{"Conexión disponible?"}
+    B -->|No| C["Revisar Wi-Fi habitual y autorización"]
+    C --> A
+    B -->|Sí| D["Elegir perfil, periféricos y aplicaciones"]
+    D --> E["Confirmar plan"]
+    E --> F{"Aplicación ya instalada?"}
+    F -->|Sí| G["Omitir"]
+    F -->|No| H{"APK oficial verificable?"}
+    H -->|Sí| I["Descargar, validar e instalar mediante ADB"]
+    H -->|No| J["Indicar tienda oficial"]
+    G --> K["Registro de resultados"]
+    I --> K
+    J --> K
+```
+
+| Perfil | Componentes sugeridos |
 |---|---|
-| [Sitio estático](docs/index.html) | Landing del proyecto (Pages pendiente) |
-| [Wiki](wiki/Home.md) | Uso, arquitectura y pruebas |
-| [Recuperación](wiki/Recuperacion.md) | Regreso al HOME anterior |
-| [Colección Retro](wallpapers/README.md) | Catálogo previsto de mundos 16-bit |
+| Multimedia | Sin aplicaciones adicionales obligatorias |
+| Retro | RetroArch |
+| Gaming | RetroArch, PPSSPP, Moonlight, Steam Link |
+| Personalizado | Selección individual |
+
+| Aplicación | Uso | Distribución actual |
+|---|---|---|
+| RetroArch / Lemuroid | Emulación de varias consolas | Tienda oficial |
+| PPSSPP | PSP | Tienda oficial |
+| DuckStation | PlayStation | Tienda oficial |
+| Steam Link | Streaming desde PC | Tienda oficial |
+| Moonlight | Streaming desde PC | Ruta automática experimental si el APK supera las comprobaciones |
+
+La selección web exporta JSON de referencia, **todavía no se importa automáticamente**. El motor consulta la publicación oficial compatible al ejecutar el plan. No conecta automáticamente la TV a una red nueva, no guarda contraseñas y no descarga ROMs ni BIOS comerciales.
+
+[Configurador web (requiere Pages habilitado)](https://kaaaweee-hub.github.io/perseos-tv-home/#setup) · [Guía Setup](setup/README.md) · [Catálogo técnico](setup/catalog.json)
+
+## Colección de mundos
+
+Los tres fondos incluidos actualmente en el launcher:
+
+<table>
+<tr>
+<td width="33%"><img src="assets/wall0.jpg" alt="Fútbol y dragón" width="100%"><br>Fútbol y dragón</td>
+<td width="33%"><img src="assets/wall1.jpg" alt="Dragón y Cavancha" width="100%"><br>Dragón y Cavancha</td>
+<td width="33%"><img src="assets/wall2.jpg" alt="Estadio nocturno" width="100%"><br>Estadio nocturno</td>
+</tr>
+</table>
+
+La colección adicional está diseñada para no aumentar el APK: siete fondos horizontales y seis verticales preparados fuera del repositorio. Su publicación todavía está pendiente.
+
+| TV · horizontal | Celular · vertical |
+|---|---|
+| Aventura espacial | Sakura |
+| Dragón celestial | Bosque esmeralda |
+| Viaje estelar | Reino dorado |
+| Iquique retro | Atlantis |
+| Guardián del mar | Reino carmesí |
+| Ciudad neón | Mundo helado |
+| Hogar de Perseo | — |
+
+```mermaid
+flowchart LR
+    A["Menú PerseOS"] --> B["Fondos de pantalla"]
+    B --> C["Integrados / locales"]
+    B --> D["Catálogo en línea"]
+    D --> E["Descarga + SHA-256"]
+    E --> C
+    C --> F["Vista previa"]
+    F --> G["Aplicar"]
+    F --> H["Eliminar si es local"]
+```
+
+La ruta en línea requiere que GitHub sirva el catálogo y los JPG sin autenticación. Mientras el repositorio sea privado, utiliza la sincronización ADB desde un computador autorizado. No guardes tokens en la TV. Los fondos móviles no se instalan en el launcher.
+
+[Guía y catálogo de fondos](wallpapers/README.md)
+
+## Compatibilidad
+
+| Dispositivo / periférico | Estado |
+|---|---|
+| TCL BeyondTV, Android 9 | 1.3.0 aceptada; 1.4.0-rc1 instalada según ADB del usuario |
+| Google TV, Xiaomi, Caixun, Sony | Objetivo, pendiente de pruebas físicas |
+| Android TV API 26+ | Requisito mínimo declarado |
+| VIDAA, Tizen, webOS, Roku | No compatibles |
+| Mando D-Pad | Navegación prevista en Home |
+| Xbox, DualShock 4, DualSense, Nintendo, Bluetooth genérico | Diagnóstico básico; compatibilidad según firmware |
+| DualShock 3 | Experimental; no se promete emparejamiento |
+| Teclado, mouse USB/Bluetooth, 2.4 GHz, Air Mouse | Selección y diagnóstico; navegación pendiente de validación específica |
+
+No se han realizado benchmarks comparativos ni certificaciones de rendimiento. Consulta la [matriz de compatibilidad](wiki/Compatibilidad.md) y el [plan de pruebas](wiki/Pruebas.md).
+
+## Versiones y evolución
+
+| Versión | Estado |
+|---|---|
+| [1.3.0](releases/PerseOS-TV-Home-v1.3.0.zip) | Referencia estable en TCL; archivo histórico |
+| 1.4.0-rc1 | Candidata anterior; instalación constatada por el usuario |
+| **1.4.1-rc1** | Candidata actual, selector de fondos; compilación y pruebas pendientes |
+| Setup 2.0 | Asistente experimental independiente |
+
+- [x] Home básico y documentación inicial
+- [x] Código del selector ampliable de fondos
+- [x] Configurador local y web experimental
+- [ ] Publicación de los trece fondos adicionales
+- [ ] Compilación y prueba de 1.4.1 en TCL
+- [ ] Validación de descargas, almacenamiento y recuperación
+- [ ] Pruebas con mandos, teclado y mouse
+- [ ] Importación automática del JSON de la landing
+- [ ] Biblioteca Arcade y ampliación del catálogo de aplicaciones
+- [ ] Revisión de licencias, firma de distribución y lanzamiento público
+
+[Historial de cambios](CHANGELOG.md)
+
+## Recuperación y seguridad
+
+Para recuperar el launcher anterior registrado:
+
+```bash
+bash restaurar.command
+```
+
+La recuperación depende del soporte del firmware y no equivale a un downgrade del APK. Conserva la clave local y los respaldos fuera de GitHub. El asistente no debe descargar APK de orígenes arbitrarios ni modificar el firmware. Las verificaciones actuales de integridad no sustituyen una política de identidad de firmantes fijada.
+
+## Documentación y código
+
+| Ruta | Contenido |
+|---|---|
+| [src/](src/) · [res/](res/) | Launcher Java y recursos Android |
+| [assets/](assets/) | Fondos integrados |
+| [setup/](setup/) | Motor local, interfaz y catálogo |
+| [wallpapers/](wallpapers/) | Colección y guía de sincronización |
+| [docs/](docs/) | Landing y documentación web |
+| [wiki/](wiki/Home.md) | Instalación, uso, arquitectura, recuperación y pruebas |
+| [releases/](releases/) | Archivo histórico |
+| [CHANGELOG.md](CHANGELOG.md) | Evolución por versión |
 
 ## Créditos y distribución
 
-Proyecto independiente. Clima: [Open-Meteo](https://open-meteo.com/). La licencia pública y los derechos de redistribución de recursos de terceros están pendientes de revisión. No se concede todavía una licencia de código abierto. Nunca publiques claves de firma, respaldos ni datos de dispositivos.
+PerseOS TV es un proyecto independiente creado en Chile. Clima: [Open-Meteo](https://open-meteo.com/). Android TV y las marcas de aplicaciones y mandos pertenecen a sus titulares. No existe afiliación oficial con ellos.
 
+La licencia pública del código y las condiciones de distribución de gráficos y recursos externos siguen pendientes de revisión. El acceso al repositorio no implica una licencia de código abierto.
 
-## PerseOS Setup 2.0 (experimental)
+<div align="center">
 
-[Asistente modular de instalación](setup/README.md) · [Catálogo de componentes](setup/catalog.json).
+**PerseOS TV · Hecho en Chile 🇨🇱**
 
-Desde un checkout actualizado, con Python 3 y ADB instalados, ejecuta `python3 setup/setup.py`. El asistente local comprueba conectividad, permite elegir periféricos y módulos y registra el progreso. La instalación automática se limita a APK verificables; las demás aplicaciones se derivan a sus tiendas oficiales. No sustituye ni actualiza el launcher existente. Pendiente de pruebas físicas.
+Minimalista por diseño. Retro de corazón.
 
-## Colección de mundos · 1.4.1-rc1
-
-[Catálogo y guía de fondos](wallpapers/README.md). El launcher conserva sus tres fondos integrados y admite fondos locales, vista previa, eliminación y descarga HTTPS verificada desde el catálogo público cuando esté disponible. Para un repositorio privado se utiliza sincronización ADB desde el computador autorizado. Las imágenes adicionales se publican mediante el paquete local y no se incluyen en el APK. Pendiente de compilación y prueba física.
+</div>
