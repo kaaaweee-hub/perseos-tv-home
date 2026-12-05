@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "wallpapers": [
+    {
+      "id": "sakura",
+      "title": "Sakura",
+      "sha256": "629b5634740be3bc78cb38ca481dc757747fd8b3bb53bad135cc13cc9d75dabd",
+      "width": 941,
+      "height": 1672,
+      "bytes": 473365,
+      "path": "wallpapers/movil/sakura.jpg",
+      "format": "jpg",
+      "orientation": "vertical"
+    },
+    {
+      "id": "bosque-esmeralda",
+      "title": "Bosque esmeralda",
+      "sha256": "f10d51605d7be39f2686442a27f402dab7d6e3393e038dfe38e93855af534e28",
+      "width": 941,
+      "height": 1672,
+      "bytes": 522044,
+      "path": "wallpapers/movil/bosque-esmeralda.jpg",
+      "format": "jpg",
+      "orientation": "vertical"
+    },
+    {
+      "id": "reino-dorado",
+      "title": "Reino dorado",
+      "sha256": "2f6a81f6dd654575c5d1421523cc18db14ced52cbc0e48f8f7bd3d02c56919a6",
+      "width": 941,
+      "height": 1672,
+      "bytes": 501803,
+      "path": "wallpapers/movil/reino-dorado.jpg",
+      "format": "jpg",
+      "orientation": "vertical"
+    },
+    {
+      "id": "atlantis",
+      "title": "Atlantis",
+      "sha256": "048ffa07f70f9f597559301c414696b88cee149b5c62fe082f020a0b2e6f6a57",
+      "width": 941,
+      "height": 1672,
+      "bytes": 568763,
+      "path": "wallpapers/movil/atlantis.jpg",
+      "format": "jpg",
+      "orientation": "vertical"
+    },
+    {
+      "id": "reino-carmesi",
+      "title": "Reino carmesí",
+      "sha256": "c480eee8c20a2e682dd9dfc8c46b021abedb0a95e971040fdf541b85ef2b957b",
+      "width": 941,
+      "height": 1672,
+      "bytes": 506863,
+      "path": "wallpapers/movil/reino-carmesi.jpg",
+      "format": "jpg",
+      "orientation": "vertical"
+    },
+    {
+      "id": "mundo-helado",
+      "title": "Mundo helado",
+      "sha256": "cd73a78935ea47b0bef8459cab98305e7c744200e6d5476c1f7ab791fe5ae266",
+      "width": 941,
+      "height": 1672,
+      "bytes": 525995,
+      "path": "wallpapers/movil/mundo-helado.jpg",
+      "format": "jpg",
+      "orientation": "vertical"
+    }
+  ]
+}

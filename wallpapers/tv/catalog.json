@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "wallpapers": [
+    {
+      "id": "aventura-espacial",
+      "title": "Aventura espacial",
+      "sha256": "22b99e7b189321623899d227c242f7c2ea55c5e5ad2382691e1a27558ae5a3a4",
+      "width": 1672,
+      "height": 941,
+      "bytes": 318340,
+      "path": "wallpapers/tv/aventura-espacial.jpg",
+      "format": "jpg",
+      "orientation": "horizontal"
+    },
+    {
+      "id": "dragon-celestial",
+      "title": "Dragón celestial",
+      "sha256": "31956a6d13a5d8363661a2c7c627c48861d5e8b36d330d2e6a2e594bf04dc177",
+      "width": 1672,
+      "height": 941,
+      "bytes": 503202,
+      "path": "wallpapers/tv/dragon-celestial.jpg",
+      "format": "jpg",
+      "orientation": "horizontal"
+    },
+    {
+      "id": "viaje-estelar",
+      "title": "Viaje estelar",
+      "sha256": "0dc3b355cb66371fca406fb25a3680a258ea795dad5114424e12090aed56e07c",
+      "width": 1672,
+      "height": 941,
+      "bytes": 469684,
+      "path": "wallpapers/tv/viaje-estelar.jpg",
+      "format": "jpg",
+      "orientation": "horizontal"
+    },
+    {
+      "id": "iquique-retro",
+      "title": "Iquique retro",
+      "sha256": "e6936520318270c8612800f7eb901f0aa7ed0662e4fd69a32715fb06174f850e",
+      "width": 1672,
+      "height": 941,
+      "bytes": 472640,
+      "path": "wallpapers/tv/iquique-retro.jpg",
+      "format": "jpg",
+      "orientation": "horizontal"
+    },
+    {
+      "id": "guardian-del-mar",
+      "title": "Guardián del mar",
+      "sha256": "d2ce3468c5ced04de85fdd85cdca0258464cf775076fddaf60131b2481d50d6a",
+      "width": 1672,
+      "height": 941,
+      "bytes": 365734,
+      "path": "wallpapers/tv/guardian-del-mar.jpg",
+      "format": "jpg",
+      "orientation": "horizontal"
+    },
+    {
+      "id": "ciudad-neon",
+      "title": "Ciudad neón",
+      "sha256": "c5b530931b99715a57e85de6b57a9ec43433d4c36752c4d146a4df67b3d5e1f5",
+      "width": 1672,
+      "height": 941,
+      "bytes": 380376,
+      "path": "wallpapers/tv/ciudad-neon.jpg",
+      "format": "jpg",
+      "orientation": "horizontal"
+    },
+    {
+      "id": "hogar-de-perseo",
+      "title": "Hogar de Perseo",
+      "sha256": "93e4d35e3ef0aab605223b2ddecc22ee3f43692565466401c25125fc43a3ffac",
+      "width": 1672,
+      "height": 941,
+      "bytes": 404877,
+      "path": "wallpapers/tv/hogar-de-perseo.jpg",
+      "format": "jpg",
+      "orientation": "horizontal"
+    }
+  ]
+}

@@ -56,7 +56,7 @@ flowchart LR
 |---|---|---|
 | **Home** | Launcher Java nativo, favoritos, clima y navegación | Referencia estable 1.3.0; candidata 1.4.1 |
 | **Setup** | Selección de módulos, conectividad y ejecución local | Experimental |
-| **Colección Retro** | Fondos locales, catálogo y descarga bajo demanda | Selector implementado; publicación y pruebas pendientes |
+| **Colección Retro** | Fondos locales, catálogo y descarga bajo demanda | Selector implementado; colección publicada, pruebas pendientes |
 | **Arcade** | Biblioteca propia de juegos y consolas | Planificado, no implementado |
 | **Diagnóstico de entrada** | Inventario básico de dispositivos reconocidos por Android | Experimental; no instala drivers |
 
@@ -143,43 +143,40 @@ La selección web exporta JSON de referencia, **todavía no se importa automáti
 
 ## Colección de mundos
 
-Los tres fondos incluidos actualmente en el launcher:
+Ilustraciones originales de Perseo, inspiradas en los videojuegos de 16 bits. Los fondos adicionales están separados del APK para conservar un launcher liviano.
+
+### TV · 7 fondos horizontales
 
 <table>
-<tr>
-<td width="33%"><img src="assets/wall0.jpg" alt="Fútbol y dragón" width="100%"><br>Fútbol y dragón</td>
-<td width="33%"><img src="assets/wall1.jpg" alt="Dragón y Cavancha" width="100%"><br>Dragón y Cavancha</td>
-<td width="33%"><img src="assets/wall2.jpg" alt="Estadio nocturno" width="100%"><br>Estadio nocturno</td>
-</tr>
+<tr><td width="50%"><a href="wallpapers/tv/aventura-espacial.jpg"><img src="wallpapers/tv/aventura-espacial.jpg" width="100%" alt="Aventura espacial"></a><br><b>Aventura espacial</b><br>1672 × 941</td><td width="50%"><a href="wallpapers/tv/dragon-celestial.jpg"><img src="wallpapers/tv/dragon-celestial.jpg" width="100%" alt="Dragón celestial"></a><br><b>Dragón celestial</b><br>1672 × 941</td></tr>
+<tr><td width="50%"><a href="wallpapers/tv/viaje-estelar.jpg"><img src="wallpapers/tv/viaje-estelar.jpg" width="100%" alt="Viaje estelar"></a><br><b>Viaje estelar</b><br>1672 × 941</td><td width="50%"><a href="wallpapers/tv/iquique-retro.jpg"><img src="wallpapers/tv/iquique-retro.jpg" width="100%" alt="Iquique retro"></a><br><b>Iquique retro</b><br>1672 × 941</td></tr>
+<tr><td width="50%"><a href="wallpapers/tv/guardian-del-mar.jpg"><img src="wallpapers/tv/guardian-del-mar.jpg" width="100%" alt="Guardián del mar"></a><br><b>Guardián del mar</b><br>1672 × 941</td><td width="50%"><a href="wallpapers/tv/ciudad-neon.jpg"><img src="wallpapers/tv/ciudad-neon.jpg" width="100%" alt="Ciudad neón"></a><br><b>Ciudad neón</b><br>1672 × 941</td></tr>
+<tr><td width="50%"><a href="wallpapers/tv/hogar-de-perseo.jpg"><img src="wallpapers/tv/hogar-de-perseo.jpg" width="100%" alt="Hogar de Perseo"></a><br><b>Hogar de Perseo</b><br>1672 × 941</td></tr>
 </table>
 
-La colección adicional está diseñada para no aumentar el APK: siete fondos horizontales y seis verticales preparados fuera del repositorio. Su publicación todavía está pendiente.
+### Celular · 6 fondos verticales
 
-| TV · horizontal | Celular · vertical |
-|---|---|
-| Aventura espacial | Sakura |
-| Dragón celestial | Bosque esmeralda |
-| Viaje estelar | Reino dorado |
-| Iquique retro | Atlantis |
-| Guardián del mar | Reino carmesí |
-| Ciudad neón | Mundo helado |
-| Hogar de Perseo | — |
+<table>
+<tr><td width="33%"><a href="wallpapers/movil/sakura.jpg"><img src="wallpapers/movil/sakura.jpg" width="100%" alt="Sakura"></a><br><b>Sakura</b><br>941 × 1672</td><td width="33%"><a href="wallpapers/movil/bosque-esmeralda.jpg"><img src="wallpapers/movil/bosque-esmeralda.jpg" width="100%" alt="Bosque esmeralda"></a><br><b>Bosque esmeralda</b><br>941 × 1672</td><td width="33%"><a href="wallpapers/movil/reino-dorado.jpg"><img src="wallpapers/movil/reino-dorado.jpg" width="100%" alt="Reino dorado"></a><br><b>Reino dorado</b><br>941 × 1672</td></tr>
+<tr><td width="33%"><a href="wallpapers/movil/atlantis.jpg"><img src="wallpapers/movil/atlantis.jpg" width="100%" alt="Atlantis"></a><br><b>Atlantis</b><br>941 × 1672</td><td width="33%"><a href="wallpapers/movil/reino-carmesi.jpg"><img src="wallpapers/movil/reino-carmesi.jpg" width="100%" alt="Reino carmesí"></a><br><b>Reino carmesí</b><br>941 × 1672</td><td width="33%"><a href="wallpapers/movil/mundo-helado.jpg"><img src="wallpapers/movil/mundo-helado.jpg" width="100%" alt="Mundo helado"></a><br><b>Mundo helado</b><br>941 × 1672</td></tr>
+</table>
+
+
+Los tres fondos históricos siguen integrados en el APK. Los siete horizontales adicionales se pueden sincronizar mediante ADB en PerseOS 1.4.1-rc1; los verticales son para celulares. La descarga directa requiere un catálogo accesible sin autenticación. No se guardan credenciales en la TV.
 
 ```mermaid
 flowchart LR
-    A["Menú PerseOS"] --> B["Fondos de pantalla"]
-    B --> C["Integrados / locales"]
-    B --> D["Catálogo en línea"]
-    D --> E["Descarga + SHA-256"]
-    E --> C
-    C --> F["Vista previa"]
-    F --> G["Aplicar"]
-    F --> H["Eliminar si es local"]
+ A[Menú PerseOS] --> B[Fondos de pantalla]
+ B --> C[Integrados o locales]
+ B --> D[Catálogo en línea]
+ D --> E[Descarga y SHA-256]
+ E --> C
+ C --> F[Vista previa]
+ F --> G[Aplicar]
+ F --> H[Eliminar si es local]
 ```
 
-La ruta en línea requiere que GitHub sirva el catálogo y los JPG sin autenticación. Mientras el repositorio sea privado, utiliza la sincronización ADB desde un computador autorizado. No guardes tokens en la TV. Los fondos móviles no se instalan en el launcher.
-
-[Guía y catálogo de fondos](wallpapers/README.md)
+[Catálogo TV](wallpapers/tv/catalog.json) · [Catálogo móvil](wallpapers/movil/catalog.json) · [Guía de fondos](wallpapers/README.md)
 
 ## Compatibilidad
 
@@ -208,7 +205,7 @@ No se han realizado benchmarks comparativos ni certificaciones de rendimiento. C
 - [x] Home básico y documentación inicial
 - [x] Código del selector ampliable de fondos
 - [x] Configurador local y web experimental
-- [ ] Publicación de los trece fondos adicionales
+- [x] Publicación de los trece fondos adicionales
 - [ ] Compilación y prueba de 1.4.1 en TCL
 - [ ] Validación de descargas, almacenamiento y recuperación
 - [ ] Pruebas con mandos, teclado y mouse
