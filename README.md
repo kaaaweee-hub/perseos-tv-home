@@ -1,35 +1,67 @@
-# PerseOS TV Home
+<div align="center">
 
-![Perseo](docs/media/perseo.png)
+<img src="docs/media/perseo.png" width="100" alt="Perseo, the pug mascot">
 
-**Tu televisor, sin ruido.** Launcher nativo para Android TV con siete favoritos, fondos de pantalla, clima y navegación D-Pad. Diseñado para equipos con recursos limitados.
+# PerseOS TV
 
-[Landing local](docs/index.html) · [Wiki](wiki/Home.md) · [Cambios](CHANGELOG.md)
+**Minimal by design. Retro by heart.**
 
-## Estado
+Un launcher independiente para Android TV, inspirado en la era de los 16 bits.
 
-- **1.3.0 estable:** aceptada visualmente por el usuario en TCL BeyondTV (Android 9, 1920×1080, 2 GB RAM).
-- **1.4.0-rc1:** candidato universal, pendiente de compilación y pruebas físicas. No sustituye la versión estable.
-- Android TV API 26+ como objetivo; Google TV, Xiaomi, Caixun y Sony requieren pruebas. VIDAA, Tizen, webOS y Roku no son compatibles.
+[Documentación](wiki/Home.md) · [Instalación](wiki/Instalacion.md) · [Compatibilidad](wiki/Compatibilidad.md) · [Cambios](CHANGELOG.md)
 
-## Instalar desde macOS
+`Android TV` · `Java nativo` · `API 26+` · `1.4.0-rc1`
 
-Con Android TV encendido, depuración ADB autorizada y Mac en la misma red, ejecuta `./instalar.command`. El instalador detecta fabricante, modelo y API; permite elegir el serial o IP:puerto. Para Android con emparejamiento inalámbrico, usa previamente `adb pair IP:PUERTO` y `adb connect IP:PUERTO`.
+</div>
 
-Requiere Homebrew, ADB, JDK 17 y Android SDK (API 28, build-tools 34); instala dependencias faltantes con consentimiento de las licencias. Conserva la firma local existente en `~/.perseos-tv-home/signing.jks`. No cambia firmware ni aplica debloat. En una actualización sobre PerseOS ya predeterminado, el APK nuevo reemplaza al anterior aunque se rechace la pregunta de Inicio.
+![Arte de fondo de PerseOS TV](docs/media/hero.jpg)
 
-## Uso
+## Tu televisor, sin ruido
 
-D-Pad para navegar; pulsación larga sobre un favorito para cambiarlo; botón Perseo o Atrás para abrir menú. El menú incluye apps, ajustes, fondos y ciudad del clima. Open-Meteo consulta coordenadas de la ciudad elegida cada 30 minutos durante uso activo; requiere internet. Entradas HDMI dependen del firmware.
+Siete favoritos, una biblioteca de aplicaciones y un reloj con clima local. Una interfaz pensada para el mando, sin recomendaciones promocionales del propio launcher.
 
-## Recuperación
+| Experiencia | Diseño |
+|---|---|
+| Inicio | Dock compacto de siete favoritos |
+| Navegación | D-Pad, menú lateral y biblioteca |
+| Personalización | Fondos intercambiables y mascota Perseo |
+| Clima | Siete ciudades chilenas, sin GPS, mediante Open-Meteo |
+| Recuperación | Restauración del HOME anterior registrado |
 
-`./restaurar.command` selecciona el dispositivo y recupera el componente HOME guardado, sin desinstalar PerseOS. Si ya estaba instalado, introduce el HOME anterior conocido durante instalación; en TCL era `com.gathin.tvhome/.MainActivity`. No adivinar en otros dispositivos. Guarda APK previo y clave de firma cifrados fuera de GitHub. Android no garantiza downgrade conservando datos.
+## Elige tu versión
 
-## Arquitectura
+| Versión | Estado |
+|---|---|
+| [1.3.0](releases/PerseOS-TV-Home-v1.3.0.zip) | Fuente archivada; probada en TCL BeyondTV, Android 9 |
+| 1.4.0-rc1 | Candidata universal; compilación y pruebas físicas pendientes |
 
-Java nativo, recursos Android, ADB, API Open-Meteo. `src/` launcher; `res/` mascota y tema; `assets/` fondos; `docs/` sitio estático; `wiki/` documentación; `releases/` ZIP estable. Optimizer y Studio independientes no se incluyen como módulos universales: no se ejecutan listas de debloat genéricas.
+Android TV API 26+ es el objetivo, no una certificación de compatibilidad. Google TV, Xiaomi, Caixun y Sony requieren pruebas. VIDAA, Tizen, webOS y Roku no son compatibles.
 
-## Distribución
+## Comenzar
 
-Repositorio privado recomendado. No se ha asignado licencia pública ni verificado derechos de redistribución de marcas/fondos; revisar antes de abrirlo. Open-Meteo: https://open-meteo.com/ . No subir claves ni respaldos de dispositivos.
+En macOS, activa y autoriza ADB en la TV, conecta ambos equipos a una red de confianza y consulta la [guía de instalación](wiki/Instalacion.md). Desde la raíz del proyecto:
+
+```bash
+chmod +x instalar.command restaurar.command
+./instalar.command
+```
+
+El instalador utiliza Homebrew, JDK 17 y Android SDK. En dispositivos con emparejamiento inalámbrico, configura primero `adb pair` y `adb connect`. Una actualización sobre PerseOS existente reemplaza el APK incluso si no se cambia HOME. Conserva la firma local y registra el launcher anterior. No modifica firmware ni aplica debloat.
+
+## Explorar
+
+| Recurso | Contenido |
+|---|---|
+| [Sitio estático](docs/index.html) | Landing del proyecto (Pages pendiente) |
+| [Wiki](wiki/Home.md) | Uso, arquitectura y pruebas |
+| [Recuperación](wiki/Recuperacion.md) | Regreso al HOME anterior |
+| [Retro Collection](wallpapers/README.md) | Catálogo previsto de mundos 16-bit |
+
+## English
+
+PerseOS TV is an independent native Android TV launcher with seven favorites, a compact weather widget, interchangeable wallpapers and remote-friendly navigation. Version 1.3.0 was tested on TCL BeyondTV; 1.4.0-rc1 is an unvalidated universal candidate. See the installation and recovery guides before updating. No firmware modification or generic debloat is performed.
+
+## Créditos y distribución
+
+Proyecto independiente. Clima: [Open-Meteo](https://open-meteo.com/). La licencia pública y los derechos de redistribución de recursos de terceros están pendientes de revisión. No se concede todavía una licencia de código abierto. Nunca publiques claves de firma, respaldos ni datos de dispositivos.
+
