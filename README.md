@@ -19,7 +19,7 @@ Launcher independiente para Android TV. Una pantalla de inicio liviana, personal
 
 </div>
 
-> **Estado actual:** 1.5.0-beta3 instalada en TCL BeyondTV (Android 9), con 10/10 pruebas manuales aprobadas. APK local firmado de aproximadamente 1,1 MiB; PSS puntual de 35,82 MiB. Distribución pública pendiente. La rama main conserva la versión anterior.
+> **Estado actual:** 1.5.0-beta3 instalada en TCL BeyondTV (Android 9), con 10/10 pruebas manuales aprobadas. APK local firmado de aproximadamente 1,1 MiB; PSS puntual de 35,82 MiB. Distribución pública pendiente. Esta es una candidata de pruebas privadas, no una publicación estable.
 
 ## Identidad visual
 
