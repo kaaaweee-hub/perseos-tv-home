@@ -1,3 +1,10 @@
+# 1.5.0-beta3 · Identidad visual
+
+- Nuevo icono oficial aportado por el autor, conservado sin redibujar.
+- Banner Android TV 320 × 180 y cinco densidades de icono.
+- Identidad en README, landing y Setup. Mascota interna y funciones de Beta 2 conservadas.
+- Candidata pendiente de compilación y pruebas físicas.
+
 # 1.4.1-rc1 · Colección de mundos
 
 - Conserva los tres fondos originales y su selección previa.

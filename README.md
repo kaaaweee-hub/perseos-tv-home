@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/perseo-nuevo.png" width="112" alt="Perseo, mascota oficial">
+<img src="docs/media/perseos-tv-icon.png" width="164" alt="PerseOS TV, icono oficial pixel art">
 
 # PerseOS TV
 
@@ -10,7 +10,7 @@ Launcher independiente para Android TV. Una pantalla de inicio liviana, personal
 
 <img src="https://img.shields.io/badge/Hecho_en-Chile-D52B1E?style=flat-square" alt="Hecho en Chile">
 <img src="https://img.shields.io/badge/Android_TV-API_26%2B-3DDC84?style=flat-square" alt="Android TV API 26+ objetivo">
-<img src="https://img.shields.io/badge/Home-1.4.1--rc1-7C5CFC?style=flat-square" alt="Home candidata">
+<img src="https://img.shields.io/badge/Home-1.5.0--beta3-00AFC4?style=flat-square" alt="Home candidata">
 <img src="https://img.shields.io/badge/Setup-2.0_experimental-DB952D?style=flat-square" alt="Setup experimental">
 
 [**Comenzar**](#comenzar) · [Configurador](#perseos-setup) · [Fondos](#colección-de-mundos) · [Compatibilidad](#compatibilidad) · [Documentación](wiki/Home.md)
@@ -19,7 +19,25 @@ Launcher independiente para Android TV. Una pantalla de inicio liviana, personal
 
 </div>
 
-> **Estado del proyecto:** 1.3.0 es la referencia aceptada en TCL BeyondTV. 1.4.0-rc1 está instalada en una TCL según la comprobación ADB del usuario. 1.4.1-rc1 y Setup 2.0 todavía requieren validación física. El arte de portada es conceptual; la licencia de distribución pública sigue pendiente.
+> **Estado actual:** 1.5.0-beta3 instalada en TCL BeyondTV (Android 9), con 10/10 pruebas manuales aprobadas. APK local firmado de aproximadamente 1,1 MiB; PSS puntual de 35,82 MiB. Distribución pública pendiente. Esta es una candidata de pruebas privadas, no una publicación estable.
+
+## Identidad visual
+
+| Midnight | Electric Blue | Neon Cyan | Ice White |
+|---|---|---|---|
+| `#081426` | `#15436A` | `#00E8F0` | `#EAF5F8` |
+
+El icono oficial combina a Perseo, pixel art y un televisor retro. La ilustración de la Araucanía permanece como portada conceptual.
+
+## Rendimiento observado en TCL
+
+| Versión | PSS puntual | APK |
+|---|---:|---:|
+| Alpha 1 | 21,13 MiB | 981 KiB |
+| Beta 1 | 19,86 MiB | — |
+| Beta 3 | 35,82 MiB | ~1,1 MiB |
+
+Beta 3: 10/10 pruebas manuales, HOME activo, registro de crashes consultado vacío. Las mediciones no son un benchmark controlado; el incremento de heap nativo requiere investigación. [Informe Beta 3](docs/validacion/TCL-beta3-2026-12-05.md).
 
 ## Una pantalla de inicio, no una plataforma pesada
 
@@ -46,17 +64,17 @@ flowchart LR
     H --> M["Open-Meteo"]
     G["GitHub · catálogo público cuando exista"] -.-> F
     P -->|"ADB · sincronización"| F
-    classDef core fill:#263b69,stroke:#75a8ff,color:#fff
-    classDef experimental fill:#49366b,stroke:#b19aff,color:#fff
+    classDef core fill:#15436A,stroke:#00E8F0,color:#fff
+    classDef experimental fill:#081426,stroke:#EAF5F8,color:#fff
     class H,T core
     class S,W experimental
 ```
 
 | Módulo | Responsabilidad | Madurez |
 |---|---|---|
-| **Home** | Launcher Java nativo, favoritos, clima y navegación | Referencia estable 1.3.0; candidata 1.4.1 |
+| **Home** | Launcher Java nativo, favoritos, clima y navegación | Beta 3 validada funcionalmente en TCL |
 | **Setup** | Selección de módulos, conectividad y ejecución local | Experimental |
-| **Colección Retro** | Fondos locales, catálogo y descarga bajo demanda | Selector implementado; colección publicada, pruebas pendientes |
+| **Colección Retro** | Fondos locales, catálogo y descarga bajo demanda | Diez fondos disponibles en TCL |
 | **Arcade** | Biblioteca propia de juegos y consolas | Planificado, no implementado |
 | **Diagnóstico de entrada** | Inventario básico de dispositivos reconocidos por Android | Experimental; no instala drivers |
 
@@ -182,11 +200,11 @@ flowchart LR
 
 | Dispositivo / periférico | Estado |
 |---|---|
-| TCL BeyondTV, Android 9 | 1.3.0 aceptada; 1.4.0-rc1 instalada según ADB del usuario |
+| TCL BeyondTV, Android 9 | Beta 3 instalada y 10/10 pruebas manuales |
 | Google TV, Xiaomi, Caixun, Sony | Objetivo, pendiente de pruebas físicas |
 | Android TV API 26+ | Requisito mínimo declarado |
 | VIDAA, Tizen, webOS, Roku | No compatibles |
-| Mando D-Pad | Navegación prevista en Home |
+| Mando D-Pad | Validada en TCL |
 | Xbox, DualShock 4, DualSense, Nintendo, Bluetooth genérico | Diagnóstico básico; compatibilidad según firmware |
 | DualShock 3 | Experimental; no se promete emparejamiento |
 | Teclado, mouse USB/Bluetooth, 2.4 GHz, Air Mouse | Selección y diagnóstico; navegación pendiente de validación específica |
@@ -199,14 +217,20 @@ No se han realizado benchmarks comparativos ni certificaciones de rendimiento. C
 |---|---|
 | [1.3.0](releases/PerseOS-TV-Home-v1.3.0.zip) | Referencia estable en TCL; archivo histórico |
 | 1.4.0-rc1 | Candidata anterior; instalación constatada por el usuario |
-| **1.4.1-rc1** | Candidata actual, selector de fondos; compilación y pruebas pendientes |
+| 1.4.1-rc1 | Colección de mundos; versión histórica |
+| 1.5.0-alpha1 | Primer APK autónomo validado |
+| 1.5.0-beta1 | Validación parcial y rendimiento |
+| 1.5.0-beta2 | Seguridad y diagnóstico; compilación CI exitosa |
+| **1.5.0-beta3** | Identidad oficial y validación funcional TCL |
 | Setup 2.0 | Asistente experimental independiente |
 
 - [x] Home básico y documentación inicial
 - [x] Código del selector ampliable de fondos
 - [x] Configurador local y web experimental
 - [x] Publicación de los trece fondos adicionales
-- [ ] Compilación y prueba de 1.4.1 en TCL
+- [x] APK autónomo y compilación CI (Beta 2)
+- [x] Identidad oficial y validación funcional Beta 3
+- [ ] Investigar incremento del heap nativo y repetir mediciones controladas
 - [ ] Validación de descargas, almacenamiento y recuperación
 - [ ] Pruebas con mandos, teclado y mouse
 - [ ] Importación automática del JSON de la landing
@@ -251,3 +275,7 @@ La licencia pública del código y las condiciones de distribución de gráficos
 Minimalista por diseño. Retro de corazón.
 
 </div>
+
+## APK autónomo · Beta 3
+
+Asistente nativo, Update (verificación previa, sin instalación autónoma), Recovery (abrir otro HOME y ajustes) y Connect (diagnóstico). El acceso a los módulos fue validado, no todas sus operaciones. Compilación local firmada para pruebas privadas; CI genera APK sin firma. Consulta [guía de distribución](docs/APK.md) y [validación Beta 3](docs/validacion/TCL-beta3-2026-12-05.md).
