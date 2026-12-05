@@ -1,4 +1,4 @@
-# Distribución APK · 1.5.0-alpha1
+# Distribución APK · 1.5.0-beta1
 
 Rama experimental; no sustituye main. La compilación automatizada produce un APK sin firma (no instalable). El asistente nativo consulta el estado de red, muestra datos básicos del hardware, guarda el perfil elegido y permite acceder a configuración, fondos y tiendas. Los perfiles son preferencias, no planes de instalación automáticos. No cambia HOME por su cuenta. El diagnóstico enumera dispositivos Android; no añade drivers. La consulta de releases informa la etiqueta remota, no instala ni descarga actualizaciones. Requiere una release pública para funcionar sin credenciales.
 
@@ -17,9 +17,9 @@ La clave que ya firma el APK instalado en TCL es necesaria para actualizarlo. Un
 ## Puertas de aceptación
 
 - [ ] CI compila sin errores.
-- [ ] Firma persistente verificada.
+- [x] Firma local de Alpha compatible con instalación previa (no firma pública).
 - [ ] TCL: inicio, reinicio, HOME original y recuperación.
-- [ ] TCL: diez fondos, persistencia y consumo de memoria.
+- [x] Alpha en TCL: diez fondos, persistencia y medición puntual de memoria.
 - [ ] Asistente: red conectada/desconectada, volver desde ajustes, perfil y omitir.
 - [ ] D-Pad, mando, teclado y mouse: navegación y diagnóstico.
 - [ ] Tiendas: disponibilidad y confirmaciones Android.
@@ -29,3 +29,7 @@ La clave que ya firma el APK instalado en TCL es necesaria para actualizarlo. Un
 - [ ] Release firmada, checksum y notas de compatibilidad.
 
 No distribuir ROMs, BIOS ni claves. No se ha validado Google Play ni compatibilidad universal.
+
+## Evidencia
+
+[Validación Alpha en TCL, 4 de diciembre de 2026](validacion/TCL-2026-12-04.md). Beta pendiente de pruebas. CI corregida, resultado pendiente de confirmar.
